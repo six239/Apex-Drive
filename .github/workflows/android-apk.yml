@@ -24,6 +24,11 @@ jobs:
       - name: Install dependencies
         working-directory: prototype
         run: npm install
+      - name: Prepare web assets
+        working-directory: prototype
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
       - name: Generate Android project
         working-directory: prototype
         run: npx cap add android
