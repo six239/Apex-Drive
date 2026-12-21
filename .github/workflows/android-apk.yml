@@ -5,6 +5,9 @@ on:
     paths:
       - 'prototype/**'
       - '.github/workflows/android-apk.yml'
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -38,9 +41,21 @@ jobs:
       - name: Build debug APK
         working-directory: prototype/android
         run: ./gradlew assembleDebug
-      - name: Upload APK
+      - name: Prepare direct APK download
+        run: cp prototype/android/app/build/outputs/apk/debug/app-debug.apk Apex-Drive.apk
+      - name: Publish direct APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apex-drive-build-${{ github.run_number }}
+          name: Apex Drive Android build ${{ github.run_number }}
+          body: |
+            Installable Android debug build of Apex Drive.
+            This is a prototype build, not a Play Store release.
+          files: Apex-Drive.apk
+          make_latest: true
+      - name: Upload APK backup artifact
         uses: actions/upload-artifact@v4
         with:
           name: Apex-Drive-debug-APK
-          path: prototype/android/app/build/outputs/apk/debug/app-debug.apk
+          path: Apex-Drive.apk
           retention-days: 14
