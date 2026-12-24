@@ -102,6 +102,15 @@ The approved city-map reference is the previously generated Apex Drive Ultra Cit
 ## Menus and modes
 - Play menu shows open-world locations inspired by Los Angeles, Tokyo, Shanghai, Dubai, Monaco, Swiss Alps and Georgia; original Los Santos-inspired city; Nürburgring-inspired circuit; Drag Strip; Quick Race, Custom Race, Drift Race, Drag Race, AI Race, Online Racing and Private Lobby.
 
+## Official map reference supplied by the user (2026-12-24)
+- The uploaded image "APEX DRIVE ULTRA" (1536x864) is the approved visual reference for the launch map and in-game map-screen presentation.
+- Preserve the reference's overall island composition and district placement: mountain pass in the north/northwest; Nürburgring-inspired road circuit in the northeast; national park and lakes across the north; hillside residential areas in the west/northwest; dense downtown in the centre; industrial district in the east; drag strip east of downtown; stadium in the southeast-central area; port and docks in the south/southeast; international airport in the southwest; beaches, marina and coastal roads around the island.
+- The image's Russian labels are reference annotations, not mandatory shipped UI copy. The game UI should use the selected in-game language and original district/place names.
+- Use the supplied image as a visual guide and, if the image asset is added to the Unity project, as an optional flat map-screen artwork/overlay. It must not be mistaken for a playable 3D world, collision mesh, road network or terrain data.
+- Reconstruct the island as a navigable 3D environment with matching road topology, terrain elevation, shoreline, districts, bridges, tunnels and landmarks. Build a separate simplified map texture/UI layer with player marker, pins, race icons, zoom and pan.
+- Preserve mobile readability: the map should be pannable/zoomable, labels and icons should scale appropriately, and the left legend should collapse or scroll on small screens.
+- Asset status: the user supplied a 1536x864 WebP reference in chat. It has been reviewed, but the binary image has not yet been committed to the GitHub repository or imported into a Unity scene. Do not claim in-game integration until that work and an Android build are verified.
+
 ## World and map
 - Districts: downtown, wealthy and ordinary residential areas, coastline/beaches, marina, mountain roads/pass, forest/national park/lakes, industrial/warehouse zone, airport, port/docks, stadium, underground parking, highways, bridges, tunnels, parking areas, race zones, garages and shops.
 - Map itself pans/drags and pinch-zooms on touch; mouse drag and wheel zoom on PC. Mark Location mode lets player tap a point to place a pin; support clearing pins.
