@@ -21,19 +21,81 @@ The approved city-map reference is the previously generated Apex Drive Ultra Cit
 - Build 12 fictional marques inspired by broad, recognizable design languages from Porsche, BMW, Mercedes-Benz, Audi, Lamborghini, Bentley, Ferrari, Rolls-Royce, Chevrolet, Nissan, Toyota and Mazda.
 - Each fictional marque has its own original short name, emblem, typography, visual identity and five models (60 models in the planned roster). Do not use the real manufacturers' names, logos, badges, exact model names or one-to-one body replicas in the shipped game. Inspiration references below are internal design shorthand only.
 - Cars should be realistic, detailed 3D vehicles: coherent proportions, modeled body panels, glass, lights, wheels, tires, brakes, mirrors, interiors and materials; avoid placeholder blocks or generic low-detail shapes. Each model must be visually distinguishable and have its own performance/handling profile.
-- The following five-model families define the intended variety. Fictional names are provisional and can be refined during 3D production:
-  - Porsche-inspired marque **Veyronix**: **Veyronix S9** (rear-engine sports coupe / Turbo S character), **Veyronix R7** (track-focused GT3 character), **Veyronix R7 Clubsport** (more extreme track variant / GT3 RS character), **Veyronix Grandline** (sport luxury four-door / Panamera character), **Veyronix E-Tour** (electric grand-tourer / Taycan character).
-  - BMW-inspired marque **Bavaro**: **Bavaro 320** (compact executive sedan), **Bavaro M4R** (performance coupe), **Bavaro M5X** (high-performance sedan), **Bavaro X7** (luxury SUV), **Bavaro ZR** (two-seat roadster).
-  - Mercedes-inspired marque **Silber**: **Silber C-Line** (executive sedan), **Silber GT-R** (grand-touring performance coupe), **Silber S-Classa** (flagship luxury sedan), **Silber G-Rock** (boxy off-road SUV), **Silber Veloce** (luxury four-door coupe).
-  - Audi-inspired marque **Auron**: **Auron A4** (compact executive sedan), **Auron A6** (midsize executive sedan), **Auron RSQ** (performance sportback), **Auron Q8** (luxury SUV), **Auron R8X** (mid-engine supercar).
-  - Lamborghini-inspired marque **Torvani**: **Torvani V12** (dramatic V12 supercar), **Torvani Aventra** (mid-engine supercar), **Torvani Sesto** (lightweight track special), **Torvani Urbis** (high-performance SUV), **Torvani Revora** (hybrid hypercar).
-  - Bentley-inspired marque **Bellington**: **Bellington Continental** (luxury grand tourer), **Bellington Flying S** (sport luxury sedan), **Bellington Brook** (classic luxury saloon), **Bellington Bentay** (luxury SUV), **Bellington Mullor** (bespoke flagship coupe).
-  - Ferrari-inspired marque **Ferano**: **Ferano F8** (mid-engine supercar), **Ferano 812R** (front-engine V12 grand tourer), **Ferano Romae** (elegant GT coupe), **Ferano SF-X** (track-focused special), **Ferano Puros** (performance luxury SUV).
-  - Rolls-Royce-inspired marque **Royale**: **Royale Phantomor** (ultra-luxury flagship saloon), **Royale Ghosten** (understated luxury sedan), **Royale Wraithor** (luxury fastback coupe), **Royale Dawnlight** (convertible grand tourer), **Royale Cullor** (luxury SUV).
-  - Chevrolet-inspired marque **Chevran**: **Chevran Stingray** (front-engine American sports car), **Chevran Camaroid** (muscle coupe), **Chevran Silverado** (full-size pickup), **Chevran Corvex** (track sports car), **Chevran Tahoe** (large SUV).
-  - Nissan-inspired marque **Nissaro**: **Nissaro ZR** (rear-drive sports coupe), **Nissaro Skyline** (sport sedan), **Nissaro GT-X** (AWD performance coupe), **Nissaro Silvia** (lightweight drift coupe), **Nissaro Patrol** (off-road SUV).
-  - Toyota-inspired marque **Toyora**: **Toyora Suprax** (sports coupe), **Toyora GR-86R** (lightweight rear-drive coupe), **Toyora Crownet** (executive sedan), **Toyora Landcruis** (off-road SUV), **Toyora Yaris R** (compact hot hatch).
-  - Mazda-inspired marque **Mazaro**: **Mazaro MX-5R** (lightweight roadster), **Mazaro RX-V** (rotary-inspired sports coupe), **Mazaro 3M** (sport compact hatch), **Mazaro 6GT** (sport sedan), **Mazaro CX-90** (premium SUV).
+- The launch roster is 60 vehicles: five distinct fictional models for each marque. Model names below are original working names; none use real production model names.
+- **Veyronix** (Porsche-inspired):
+  1. **Veyronix S9** — rear-engine turbo sports coupe; low rounded nose, wide rear haunches, oval-inspired but original four-element lamps, active rear spoiler.
+  2. **Veyronix R7** — naturally aspirated track GT; wider front intakes, center-lock wheels, fixed swan-neck wing, functional front dive planes.
+  3. **Veyronix R7 Clubsport** — extreme lightweight track derivative; vented fenders, larger splitter, exposed aero supports, stripped race cabin.
+  4. **Veyronix Grandline** — four-door fastback grand tourer; long wheelbase, sloping roof, muscular rear shoulders, refined cabin.
+  5. **Veyronix E-Tour** — electric performance sedan; smooth nose, full-width light signature, short overhangs, sculpted underbody and aero wheels.
+- **Bavaro** (BMW-inspired):
+  1. **Bavaro 320** — compact executive sedan; long bonnet, short rear deck, upright twin-part grille motif and crisp shoulder line.
+  2. **Bavaro M4R** — wide performance coupe; low roof, flared arches, aggressive front intakes and broad rear track.
+  3. **Bavaro M5X** — high-performance four-door; restrained executive body with large brakes, subtle aero and quad exhaust outlets.
+  4. **Bavaro X7** — full-size luxury SUV; tall stance, long cabin, broad grille and sculpted rear shoulders.
+  5. **Bavaro ZR** — two-seat roadster; long front deck, rear-set cabin, short tail and compact folding roof.
+- **Silber** (Mercedes-Benz-inspired):
+  1. **Silber C-Line** — premium compact sedan; clean arching roof, precise LED lamps and balanced three-box proportions.
+  2. **Silber GT-R** — front-engine grand-touring coupe; long bonnet, fastback rear, wide grille and muscular rear haunches.
+  3. **Silber S-Classa** — flagship luxury saloon; long wheelbase, formal upright grille, restrained chrome and quiet luxury interior.
+  4. **Silber G-Rock** — squared luxury off-roader; upright glasshouse, exposed hinges, high ground clearance and rugged wheel arches.
+  5. **Silber Veloce** — four-door luxury coupe; low roofline, frameless-window look, flowing shoulder and wide rear lamps.
+- **Auron** (Audi-inspired):
+  1. **Auron A4** — compact executive sedan; sharp shoulder crease, geometric grille and precise angular lighting.
+  2. **Auron A6** — larger executive fastback; broad stance, clean surfacing, slim lamps and understated aero.
+  3. **Auron RSQ** — high-output sportback; wide cooling apertures, lowered ride height, flared arches and rear diffuser.
+  4. **Auron Q8** — performance luxury SUV; coupe-like roof, wide track, squared wheel arches and bold lighting.
+  5. **Auron R8X** — mid-engine supercar; low cab-forward stance, side air channels, compact cockpit and dramatic rear diffuser.
+- **Torvani** (Lamborghini-inspired):
+  1. **Torvani V12** — dramatic mid-engine V12 supercar; wedge profile, sharp geometric surfaces, deep side intakes and broad rear deck.
+  2. **Torvani Aventra** — sleek hybrid supercar; tapered nose, sculpted doors, layered LED lighting and active rear aero.
+  3. **Torvani Sesto** — lightweight track special; extensive exposed composite, extreme splitter, large wing and minimal cabin trim.
+  4. **Torvani Urbis** — high-performance luxury SUV; angular bodywork, wide stance, steep rear glass and large brake package.
+  5. **Torvani Revora** — hybrid hypercar; very low canopy, advanced underbody tunnels, narrow lamps and complex active aero.
+- **Bellington** (Bentley-inspired):
+  1. **Bellington Continental** — hand-finished grand-tourer coupe; long bonnet, sweeping roof, broad rear quarters and jewel-like lamps.
+  2. **Bellington Flying S** — powerful luxury sedan; upright front, long cabin, elegant shoulder line and discreet performance details.
+  3. **Bellington Brook** — traditional formal saloon; tall grille, stately proportions, brightwork and exceptionally detailed cabin.
+  4. **Bellington Bentay** — large luxury SUV; upright stance, sculpted bonnet, broad grille and premium interior materials.
+  5. **Bellington Mullor** — bespoke flagship coupe; dramatic long-hood proportions, coachbuilt surfacing and unique two-tone finishes.
+- **Ferano** (Ferrari-inspired):
+  1. **Ferano F8** — mid-engine supercar; cab-forward profile, deep side intakes, sculpted rear deck and compact tail lamps.
+  2. **Ferano 812R** — front-engine V12 GT; very long bonnet, set-back cabin, fast rear haunches and high-speed aero.
+  3. **Ferano Romae** — elegant front-engine GT coupe; clean flowing surfaces, slim lamps and restrained grille.
+  4. **Ferano SF-X** — track-focused special; aggressive splitter, vented bonnet, wide tires, fixed wing and race-focused cockpit.
+  5. **Ferano Puros** — performance luxury SUV; low roof for its class, muscular fenders, sculpted sides and high-output brake package.
+- **Royale** (Rolls-Royce-inspired):
+  1. **Royale Phantomor** — ultra-luxury flagship saloon; imposing upright grille, long rear cabin, coach doors and handcrafted interior.
+  2. **Royale Ghosten** — understated luxury sedan; smooth surfaces, quiet proportions, subtle brightwork and refined lighting.
+  3. **Royale Wraithor** — powerful luxury fastback coupe; long bonnet, sweeping roof, broad rear shoulders and elegant frameless-glass treatment.
+  4. **Royale Dawnlight** — open-top grand tourer; long elegant body, fabric roof, sculpted rear deck and luxurious cabin.
+  5. **Royale Cullor** — full-size luxury SUV; tall formal profile, broad grille, substantial wheel arches and premium cabin.
+- **Chevran** (Chevrolet-inspired):
+  1. **Chevran Stingray** — front-mid-engine American sports coupe; long nose, compact cabin, wide rear haunches and low stance.
+  2. **Chevran Camaroid** — muscular pony coupe; short rear deck, broad shoulders, long bonnet and bold front fascia.
+  3. **Chevran Silverado** — full-size pickup; high hood, double-cab body, practical bed, strong chassis and off-road options.
+  4. **Chevran Corvex** — track-oriented sports car; lightweight body, wide cooling ducts, front splitter and rear diffuser.
+  5. **Chevran Tahoe** — large three-row SUV; upright body, spacious cabin, strong towing stance and broad tailgate.
+- **Nissaro** (Nissan-inspired):
+  1. **Nissaro ZR** — rear-drive sports coupe; long bonnet, short tail, fastback glass and compact muscular proportions.
+  2. **Nissaro Skyline** — performance executive sedan; balanced four-door body, wide track, subtle rear spoiler and advanced AWD option.
+  3. **Nissaro GT-X** — AWD high-performance coupe; low nose, wide fenders, underbody aero and large rear diffuser.
+  4. **Nissaro Silvara** — lightweight drift coupe; front-engine layout, short wheelbase, wide steering angle and simple rear-drive setup.
+  5. **Nissaro Patrol** — rugged full-size off-road SUV; upright glass, high clearance, strong bumpers and all-terrain tires.
+- **Toyora** (Toyota-inspired):
+  1. **Toyora Suprax** — front-engine sports coupe; long bonnet, compact cabin, sculpted side ducts and wide rear stance.
+  2. **Toyora GR-86R** — lightweight rear-drive coupe; short wheelbase, low center of gravity, compact cabin and balanced proportions.
+  3. **Toyora Crownet** — refined executive sedan; smooth roofline, spacious rear cabin and understated grille.
+  4. **Toyora Landcruis** — durable off-road SUV; upright profile, high ground clearance, robust suspension and practical cabin.
+  5. **Toyora Yaris R** — compact hot hatch; short overhangs, wide arches, sporty roof spoiler and nimble proportions.
+- **Mazaro** (Mazda-inspired):
+  1. **Mazaro MX-5R** — lightweight two-seat roadster; long front deck, rear-set cabin, short tail and compact proportions.
+  2. **Mazaro RX-V** — rotary-inspired sports coupe; low bonnet, flowing fenders, compact rear cabin and distinctive side profile.
+  3. **Mazaro 3M** — sporty compact hatchback; flowing body sides, short rear overhang and practical five-door layout.
+  4. **Mazaro 6GT** — elegant sport sedan; long sweeping roof, sculpted side panels and balanced executive proportions.
+  5. **Mazaro CX-90** — premium three-row SUV; long cabin, sculpted front fenders, broad stance and upscale interior.
+- **Shared 3D quality bar for all 60 vehicles:** production-ready proportions; separate modeled glass, lights, mirrors, door handles, vents, grille inserts, panel gaps, wheels, tires, brake discs/calipers and interior components; physically based paint, metal, rubber, glass, leather and carbon materials; correct wheel fitment and suspension travel; detailed cockpit, dashboard, seats, steering wheel and instruments; working lights and animated wheels; LODs and optimized materials for mobile performance. High-end models should have bespoke geometry, not just a shared body with different decals.
+- **Distinct identities:** every marque gets an original emblem and visual language; every model gets a unique silhouette, front/rear lighting signature, grille/air-intake treatment, wheel design and handling tune. Shared platform components may be reused only where visually appropriate.
 - Names above are working fictional names, not final trademarks; check availability before public release. The real-world inspiration labels are not to appear as in-game manufacturers.
 - Motorsport categories: original GT, GT3-style, open-wheel formula-style and stock-car-style vehicles. Do not reproduce licensed racing liveries or protected team marks.
 
