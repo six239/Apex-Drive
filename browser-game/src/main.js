@@ -261,7 +261,7 @@ class ApexGame{
     document.querySelector("#menu").classList.add("hidden");document.querySelector("#finish").classList.add("hidden");document.querySelector("#hud").classList.remove("hidden");document.querySelector("#touchControls").classList.toggle("hidden",!matchMedia("(pointer: coarse)").matches);
     document.querySelector("#raceMessage").textContent="3";document.querySelector("#lap").innerHTML="1<span>/"+this.lapTarget+"</span>";
   }
-  showMenu(){this.running=false;document.querySelector("#hud").classList.add("hidden");document.querySelector("#finish").classList.add("hidden");document.querySelector("#touchControls").classList.add("hidden");document.querySelector("#menu").classList.remove("hidden");this.updateGarage();}
+  showMenu(){this.running=false;this.vehicles.forEach(v=>this.scene.remove(v.group));this.vehicles=[];this.player=null;this.audio.stop();document.querySelector("#hud").classList.add("hidden");document.querySelector("#finish").classList.add("hidden");document.querySelector("#touchControls").classList.add("hidden");document.querySelector("#menu").classList.remove("hidden");this.updateGarage();}
   resetPlayer(){const p=this.track.curve.getPoint(this.player.progress),t=this.track.curve.getTangent(this.player.progress);this.player.reset(p.x,p.z,Math.atan2(t.x,t.z));}
   input(){
     const gp=navigator.getGamepads?.()[0],key=(...codes)=>codes.some(c=>this.keys[c]);
