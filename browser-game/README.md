@@ -1,0 +1,66 @@
+# Apex Drive — Browser Physics Build
+
+**Language:** JavaScript (ES modules)  
+**Renderer:** Three.js / WebGL  
+**Status:** playable prototype foundation; not a finished commercial game.
+
+## Run locally
+
+This project uses browser ES modules, so serve the folder over HTTP rather than opening `index.html` as a `file://` URL.
+
+1. Install Node.js or Python on a computer.
+2. From the `browser-game` directory run either:
+   - `python -m http.server 8000`
+   - or `npx serve .`
+3. Open `http://localhost:8000` (or the URL printed by `serve`) in a modern WebGL2 browser.
+
+Three.js is loaded from jsDelivr through an import map; an internet connection is required. No bundler or build step is required.
+
+## Controls
+
+- W / Up: throttle
+- S / Down: brake
+- A / D or Left / Right: steering
+- Space: handbrake
+- R: reset car to the circuit
+- Escape: return to setup
+- Gamepad: left stick steering, right/left triggers throttle/brake where exposed by the browser
+- Touch: on-screen steering and pedals on narrow screens
+
+## Included
+
+- One closed coastal club circuit, generated in code.
+- Six-car race field: player plus five AI opponents.
+- Sixteen configurable vehicle profiles inspired by the requested manufacturer categories.
+- Race setup for car, lap count and dry/wet/gravel surface.
+- Speed, gear, RPM, lap, timer and position HUD; finish panel.
+- Fixed 1/120 s simulation step with accumulator and frame-rate-independent rendering.
+
+## Physics model and assumptions
+
+The tuning data is centralized at the top of `src/main.js` in `CARS`, `SURFACES`, and the constants `CG`, `TIRE_C`, `BRAKE_MAX`, `AIR`, and `DT`.
+
+- **Tire slip:** front and rear slip angles are computed from lateral velocity, yaw rate, axle distance and steering angle. Lateral tire force is linear in slip angle up to a friction limit. This is a simplified friction-limited brush approximation, not a calibrated Pacejka/MF-Tyre implementation. Slip ratio is not yet solved as an independent wheel rotational state.
+- **Weight transfer:** longitudinal acceleration shifts axle normal load; lateral acceleration shifts load between the inside and outside tires. A load-sensitive exponent approximates the reduction in total axle grip from load transfer.
+- **Suspension:** four spring-damper travel states respond to acceleration and lateral load. They drive visible body pitch and roll. The current build does not solve full wheel-ground contact, unsprung mass or suspension geometry.
+- **Powertrain:** per-car power and redline data feed a smooth torque curve; gear ratios and final drive determine wheel force. Automatic up/down shifts are included. The initial differential is a simplified rear-axle torque/grip cap rather than a full clutch-pack differential.
+- **Aerodynamics:** quadratic drag and downforce use dynamic pressure, frontal area and per-car coefficients.
+- **Collision:** track barriers constrain the vehicle and apply a normal-velocity impulse with a simple restitution coefficient. Damage is a visual/performance scalar; mesh deformation and multi-body crash impulse exchange are not implemented yet.
+- **Surfaces:** dry, wet and gravel alter friction coefficient and rolling resistance.
+- **Determinism:** the vehicle simulation advances at fixed 1/120 s steps. Rendering and camera smoothing use real frame time.
+
+## Ambiguous-choice assumptions
+
+- The manufacturer list is represented by original, procedurally generated vehicle meshes and fictional profile names. These are visual category references, not official manufacturer models, trademarks or licensed CAD assets.
+- Vehicle mass, power, drag, gearing and grip values are plausible prototype tuning estimates, not verified factory specifications.
+- The current build uses a rear-drive simplified drivetrain for all profiles so that the same tire model is exercised consistently. AWD/FWD torque distribution is a later extension.
+- AI opponents use a look-ahead path follower and target-speed controller. They are functional race traffic, not advanced racing-line or overtaking agents.
+- The circuit and scenery are generated primitives; no external art, track scan or licensed audio is included.
+
+## Known limitations
+
+This is a runnable browser racing prototype, not the complete feature set described in the broader Apex Drive design. It does not yet contain calibrated combined-slip tire curves, independent wheel spin/slip-ratio dynamics, full suspension geometry, detailed damage deformation, pit systems, online multiplayer, career progression, production-grade car assets, or mobile APK packaging. A full 3D model per manufacturer would require authored or properly licensed asset files; the procedural meshes here are placeholders for those assets.
+
+## Repository
+
+The browser project is isolated in `browser-game/`. Existing `CustomEngine/`, `UnityProject/`, and other repository content is preserved.
