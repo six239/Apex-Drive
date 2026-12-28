@@ -75,3 +75,8 @@ The browser project is isolated in `browser-game/`. Existing `CustomEngine/`, `U
 ## Automated check
 
 GitHub Actions runs `node --check` and a Chromium browser smoke test. The browser test starts a one-lap race in test autopilot mode and verifies that the finish panel and race time appear. A successful CI run is required before treating this as verified; it does not replace hands-on testing on the Redmi 15C, projector, and real touch input.
+
+
+## Hosted demo
+
+The browser build is published at https://apex-drive-demo.pages.dev/.
