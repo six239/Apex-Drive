@@ -311,7 +311,7 @@ class ApexGame{
   }
   endRace(){this.running=false;this.finished=true;this.audio.stop();document.querySelector("#hud").classList.add("hidden");document.querySelector("#touchControls").classList.add("hidden");document.querySelector("#finishTitle").textContent="RACE COMPLETE";document.querySelector("#finishTime").textContent=fmt(this.player.finishTime);document.querySelector("#finishDetail").textContent=this.player.spec.name+" · "+this.lapTarget+" laps · "+this.surfaceName+" surface";document.querySelector("#bestLap").textContent=Number.isFinite(this.bestLapTime)?fmt(this.bestLapTime):"—";document.querySelector("#finishPosition").textContent=document.querySelector("#position").textContent.replace(/<[^>]*>/g,"");document.querySelector("#finish").classList.remove("hidden");this.updateOrientation();}
   updateCamera(dt){
-    if(!this.player){if(this.previewVehicle){const v=this.previewVehicle,fx=Math.sin(v.yaw),fz=Math.cos(v.yaw),target=new THREE.Vector3(v.x-fx*10+4,5.2,v.z-fz*10);this.camera.position.lerp(target,1-Math.exp(-2.8*dt));this.camera.lookAt(v.x-2,1,v.z);}return;}
+    if(!this.player){if(this.previewVehicle){const v=this.previewVehicle;v.group.rotation.y+=dt*.12;const fx=Math.sin(v.yaw),fz=Math.cos(v.yaw),target=new THREE.Vector3(v.x-fx*10+4,5.2,v.z-fz*10);this.camera.position.lerp(target,1-Math.exp(-2.8*dt));this.camera.lookAt(v.x-2,1,v.z);}return;}
     const p=this.player,forwardX=Math.sin(p.yaw),forwardZ=Math.cos(p.yaw),speed=Math.hypot(p.vx,p.vz);
     const target=new THREE.Vector3(p.x-forwardX*(10+speed*.045),4.8+speed*.025,p.z-forwardZ*(10+speed*.045));
     this.camera.position.lerp(target,1-Math.exp(-4.2*dt));
