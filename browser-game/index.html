@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#080b12">
+  <title>Apex Drive — Circuit Test</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="game">
+    <canvas id="view"></canvas>
+    <div id="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">A</span><span>APEX <b>DRIVE</b><small>PHYSICS TEST BUILD</small></span></div>
+      <div class="top-meta"><span class="live-dot"></span> CIRCUIT // 01 <span class="divider"></span> DRY ASPHALT</div>
+    </header>
+    <section id="menu" class="panel">
+      <div class="eyebrow">APEX MOTORSPORTS / DRIVER DEVELOPMENT</div>
+      <h1>OWN THE<br><em>RACING LINE.</em></h1>
+      <p class="intro">A physics-first circuit simulation. Manage weight transfer, tire slip and power delivery to find your pace.</p>
+      <div class="setup-grid">
+        <label>CAR<select id="carSelect"></select></label>
+        <label>TRACK<select id="trackSelect"><option value="club">Coastal Club Circuit</option></select></label>
+        <label>LAPS<select id="lapSelect"><option>3</option><option>5</option><option>8</option></select></label>
+        <label>SURFACE<select id="surfaceSelect"><option value="dry">Dry asphalt</option><option value="wet">Wet asphalt</option><option value="gravel">Gravel</option></select></label>
+      </div>
+      <button id="startBtn" class="primary">START RACE <span>→</span></button>
+      <div class="controls-note">W / ↑ THROTTLE <i>·</i> S / ↓ BRAKE <i>·</i> A D / ← → STEER <i>·</i> SPACE HANDBRAKE <i>·</i> R RESET <i>·</i> ESC MENU</div>
+    </section>
+    <section id="hud" class="hidden">
+      <div class="race-info"><div><small>POSITION</small><strong id="position">1<span>/6</span></strong></div><div><small>LAP</small><strong id="lap">1<span>/3</span></strong></div><div><small>TIME</small><strong id="timer">00:00.000</strong></div></div>
+      <div class="speed-panel"><div class="speed-line"><strong id="speed">000</strong><span>KM/H</span></div><div class="gear-line"><b id="gear">1</b><span>GEAR</span><div class="rpm-wrap"><div class="rpm-label"><span>RPM</span><span id="rpm">900</span></div><div class="rpm-track"><div id="rpmBar"></div></div></div></div></div>
+      <div class="race-message" id="raceMessage">GET READY</div>
+      <div class="mini-help">WASD / ARROWS · SPACE HANDBRAKE · R RESET · ESC MENU</div>
+    </section>
+    <section id="finish" class="panel hidden">
+      <div class="eyebrow">SESSION COMPLETE</div><h2 id="finishTitle">RACE FINISHED</h2>
+      <div class="result-time" id="finishTime">00:00.000</div>
+      <p id="finishDetail">Coastal Club Circuit · 3 laps</p>
+      <button id="againBtn" class="primary">RACE AGAIN <span>↻</span></button>
+      <button id="menuBtn" class="secondary">BACK TO GARAGE</button>
+    </section>
+    <div id="touchControls" class="hidden">
+      <div class="touch-steer"><button data-control="left">◀</button><button data-control="right">▶</button></div>
+      <div class="touch-pedals"><button data-control="brake">BRAKE</button><button data-control="throttle">THROTTLE</button></div>
+    </div>
+    <div class="bottom-left">APEX DRIVE <span>·</span> VEHICLE DYNAMICS BUILD 0.1</div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
