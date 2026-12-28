@@ -40,10 +40,10 @@ Three.js is loaded from jsDelivr through an import map; an internet connection i
 
 The tuning data is centralized at the top of `src/main.js` in `CARS`, `SURFACES`, and the constants `CG`, `TIRE_C`, `BRAKE_MAX`, `AIR`, and `DT`.
 
-- **Tire slip:** front and rear slip angles are computed from lateral velocity, yaw rate, axle distance and steering angle. Lateral tire force is linear in slip angle up to a friction limit. This is a simplified friction-limited brush approximation, not a calibrated Pacejka/MF-Tyre implementation. Slip ratio is not yet solved as an independent wheel rotational state.
+- **Tire slip:** front and rear slip angles are computed from lateral velocity, yaw rate, axle distance and steering angle. Each wheel now has an independent angular-speed state; longitudinal slip ratio drives a friction-limited longitudinal tire force. Lateral and longitudinal forces share a friction-circle cap. This is still a simplified model, not a calibrated Pacejka/MF-Tyre implementation.
 - **Weight transfer:** longitudinal acceleration shifts axle normal load; lateral acceleration shifts load between the inside and outside tires. A load-sensitive exponent approximates the reduction in total axle grip from load transfer.
 - **Suspension:** four spring-damper travel states respond to acceleration and lateral load. They drive visible body pitch and roll. The current build does not solve full wheel-ground contact, unsprung mass or suspension geometry.
-- **Powertrain:** per-car power and redline data feed a smooth torque curve; gear ratios and final drive determine wheel force. Automatic up/down shifts are included. The initial differential is a simplified rear-axle torque/grip cap rather than a full clutch-pack differential.
+- **Powertrain:** per-car power and redline data feed a smooth torque curve; gear ratios and final drive determine wheel torque. Automatic up/down shifts are included. Profiles now distinguish rear-wheel drive and all-wheel drive; wheel torque is split across driven wheels. This remains a simplified open-differential approximation, not a detailed clutch-pack or torque-vectoring differential.
 - **Aerodynamics:** quadratic drag and downforce use dynamic pressure, frontal area and per-car coefficients.
 - **Collision:** track barriers constrain the vehicle and apply a normal-velocity impulse with a simple restitution coefficient. Damage is a visual/performance scalar; mesh deformation and multi-body crash impulse exchange are not implemented yet.
 - **Surfaces:** dry, wet and gravel alter friction coefficient and rolling resistance.
@@ -53,13 +53,13 @@ The tuning data is centralized at the top of `src/main.js` in `CARS`, `SURFACES`
 
 - The manufacturer list is represented by original, procedurally generated vehicle meshes and fictional profile names. These are visual category references, not official manufacturer models, trademarks or licensed CAD assets.
 - Vehicle mass, power, drag, gearing and grip values are plausible prototype tuning estimates, not verified factory specifications.
-- The current build uses a rear-drive simplified drivetrain for all profiles so that the same tire model is exercised consistently. AWD/FWD torque distribution is a later extension.
+- Most profiles are rear-wheel drive; rally-inspired and SUV profiles are marked all-wheel drive. A front-wheel-drive profile and detailed axle torque-bias tuning remain future work.
 - AI opponents use a look-ahead path follower and target-speed controller. They are functional race traffic, not advanced racing-line or overtaking agents.
 - The circuit and scenery are generated primitives; no external art, track scan or licensed audio is included.
 
 ## Known limitations
 
-This is a runnable browser racing prototype, not the complete feature set described in the broader Apex Drive design. It does not yet contain calibrated combined-slip tire curves, independent wheel spin/slip-ratio dynamics, full suspension geometry, detailed damage deformation, pit systems, online multiplayer, career progression, production-grade car assets, or mobile APK packaging. A full 3D model per manufacturer would require authored or properly licensed asset files; the procedural meshes here are placeholders for those assets.
+This is a runnable browser racing prototype, not the complete feature set described in the broader Apex Drive design. It does not yet contain calibrated combined-slip tire curves, independent wheel spin/slip-ratio dynamics, full suspension geometry, a calibrated combined-slip tire model, detailed differential behavior, detailed damage deformation, pit systems, online multiplayer, career progression, production-grade car assets, or mobile APK packaging. A full 3D model per manufacturer would require authored or properly licensed asset files; the procedural meshes here are placeholders for those assets.
 
 ## Repository
 
