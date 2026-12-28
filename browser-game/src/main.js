@@ -253,7 +253,7 @@ class ApexGame{
     this.player=new Vehicle(selected,this.scene,true,0);this.player.reset(start.x,start.z,yaw);this.player.progress=startProgress;this.vehicles.push(this.player);
     for(let i=0;i<5;i++){const spec=CARS[(Number(document.querySelector("#carSelect").value)+i+1)%CARS.length],ai=new Vehicle(spec,this.scene,false,i+1),progress=startProgress+(i+1)*.014,p=this.track.curve.getPoint(progress),t=this.track.curve.getTangent(progress);ai.reset(p.x,p.z,Math.atan2(t.x,t.z));ai.progress=progress;this.vehicles.push(ai);}
     this.raceTime=0;this.lapStartTime=0;this.lastLapTime=0;this.bestLapTime=Infinity;this.countdown=3.2;this.running=true;this.finished=false;this.acc=0;this.last=performance.now();this.audio.start();this.updateOrientation();
-    document.querySelector("#menu").classList.add("hidden");document.querySelector("#finish").classList.add("hidden");document.querySelector("#hud").classList.remove("hidden");document.querySelector("#touchControls").classList.toggle("hidden",innerWidth>850);
+    document.querySelector("#menu").classList.add("hidden");document.querySelector("#finish").classList.add("hidden");document.querySelector("#hud").classList.remove("hidden");document.querySelector("#touchControls").classList.toggle("hidden",!matchMedia("(pointer: coarse)").matches);
     document.querySelector("#raceMessage").textContent="3";document.querySelector("#lap").innerHTML="1<span>/"+this.lapTarget+"</span>";
   }
   showMenu(){this.running=false;document.querySelector("#hud").classList.add("hidden");document.querySelector("#finish").classList.add("hidden");document.querySelector("#touchControls").classList.add("hidden");document.querySelector("#menu").classList.remove("hidden");}
@@ -291,7 +291,7 @@ class ApexGame{
     if(!this.player)return;const p=this.player,forwardX=Math.sin(p.yaw),forwardZ=Math.cos(p.yaw),speed=Math.hypot(p.vx,p.vz);
     const target=new THREE.Vector3(p.x-forwardX*(10+speed*.045),4.8+speed*.025,p.z-forwardZ*(10+speed*.045));
     this.camera.position.lerp(target,1-Math.exp(-4.2*dt));
-    const look=new THREE.Vector3(p.x+forwardX*(4+speed*.025),1.05,p.z+forwardZ*(4+speed*.025));this.camera.lookAt(look);this.audio.update(p);
+    const look=new THREE.Vector3(p.x+forwardX*(4+speed*.025),1.05,p.z+forwardZ*(4+speed*.025));this.camera.lookAt(look);if(this.running)this.audio.update(p);
   }
   frame(now){
     requestAnimationFrame(t=>this.frame(t));const elapsed=Math.min(.1,(now-this.last)/1000);this.last=now;this.acc+=elapsed;
