@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <meta name="theme-color" content="#080b12">
-  <title>Apex Drive — Circuit Test</title>
+  <title>Apex Drive — Investor Demo</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}
@@ -16,7 +16,7 @@
     <div id="vignette"></div>
     <header class="topbar">
       <div class="brand"><span class="brand-mark">A</span><span>APEX <b>DRIVE</b><small>PHYSICS TEST BUILD</small></span></div>
-      <div class="top-meta"><span class="live-dot"></span> CIRCUIT // 01 <span class="divider"></span> DRY ASPHALT</div>
+      <div class="top-actions"><span class="top-meta"><span class="live-dot"></span> CIRCUIT // 01 <span class="divider"></span> INVESTOR DEMO</span><button id="audioBtn" class="utility-btn">AUDIO ON</button><button id="projectorBtn" class="utility-btn accent-btn">PROJECTOR MODE</button></div>
     </header>
     <section id="menu" class="panel">
       <div class="eyebrow">APEX MOTORSPORTS / DRIVER DEVELOPMENT</div>
@@ -28,6 +28,7 @@
         <label>LAPS<select id="lapSelect"><option>3</option><option>5</option><option>8</option></select></label>
         <label>SURFACE<select id="surfaceSelect"><option value="dry">Dry asphalt</option><option value="wet">Wet asphalt</option><option value="gravel">Gravel</option></select></label>
       </div>
+      <div class="car-stats" id="carStats"><b>331 kW</b><span>1515 kg</span><span>RWD</span><span>6-speed</span></div>
       <button id="startBtn" class="primary">START RACE <span>→</span></button>
       <div class="controls-note">W / ↑ THROTTLE <i>·</i> S / ↓ BRAKE <i>·</i> A D / ← → STEER <i>·</i> SPACE HANDBRAKE <i>·</i> R RESET <i>·</i> ESC MENU</div>
     </section>
@@ -41,6 +42,7 @@
       <div class="eyebrow">SESSION COMPLETE</div><h2 id="finishTitle">RACE FINISHED</h2>
       <div class="result-time" id="finishTime">00:00.000</div>
       <p id="finishDetail">Coastal Club Circuit · 3 laps</p>
+      <div class="result-grid"><div><small>POSITION</small><strong id="finishPosition">1/6</strong></div><div><small>BEST LAP</small><strong id="bestLap">—</strong></div></div>
       <button id="againBtn" class="primary">RACE AGAIN <span>↻</span></button>
       <button id="menuBtn" class="secondary">BACK TO GARAGE</button>
     </section>
@@ -48,7 +50,8 @@
       <div class="touch-steer"><button data-control="left">◀</button><button data-control="right">▶</button></div>
       <div class="touch-pedals"><button data-control="brake">BRAKE</button><button data-control="throttle">THROTTLE</button></div>
     </div>
-    <div class="bottom-left">APEX DRIVE <span>·</span> VEHICLE DYNAMICS BUILD 0.1</div>
+    <div id="rotatePrompt" class="rotate-prompt hidden"><div><b>ROTATE YOUR PHONE</b><span>Landscape orientation is required for the projector demo.</span></div></div>
+    <div class="bottom-left">APEX DRIVE <span>·</span> INVESTOR DEMO BUILD</div>
   </div>
   <script type="module" src="./src/main.js"></script>
 </body>
