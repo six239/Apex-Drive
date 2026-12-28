@@ -14,6 +14,7 @@ try {
   await page.click("#startBtn");
   await page.waitForFunction(
     () => !document.querySelector("#finish").classList.contains("hidden"),
+    undefined,
     { timeout: 120000 }
   );
   const title = await page.locator("#finishTitle").textContent();
