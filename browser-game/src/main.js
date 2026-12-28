@@ -274,8 +274,9 @@ class ApexGame{
   }
   aiInput(v){
     const near=this.track.nearest(v.x,v.z),idx=near.index/520,target=this.track.pointAt(idx+.014),dx=target.x-v.x,dz=target.z-v.z,desired=Math.atan2(dx,dz),err=Math.atan2(Math.sin(desired-v.yaw),Math.cos(desired-v.yaw));
-    const steer=clamp(err*1.8,-1,1),targetSpeed=21.5-(Math.abs(err)*9),speed=Math.abs(v.vz);
-    return{steer,throttle:clamp((targetSpeed-speed)*.16,.18,1),brake:speed>targetSpeed+3?.25:0,handbrake:0};
+    const steer=clamp(err*1.8,-1,1),targetSpeed=18.5-(Math.abs(err)*7),speed=Math.abs(v.vz);
+    const throttle=clamp((targetSpeed-speed)*.22,0,1),brake=speed>targetSpeed+1.2?clamp((speed-targetSpeed)*.12,.12,.65):0;
+    return{steer,throttle,brake,handbrake:0};
   }
   fixedStep(dt){
     if(!this.running)return;
