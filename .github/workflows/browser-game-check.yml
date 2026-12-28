@@ -1,4 +1,4 @@
-name: Browser game syntax check
+name: Browser game checks
 on:
   push:
     paths:
@@ -18,3 +18,13 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: node --check browser-game/src/main.js
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start local game server
+        run: |
+          python3 -m http.server 8000 --directory browser-game > /tmp/apex-server.log 2>&1 &
+          sleep 2
+      - name: Complete a full one-lap race in Chromium
+        run: node browser-game/tests/race-smoke.mjs
