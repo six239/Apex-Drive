@@ -229,7 +229,7 @@ class ApexGame{
     this.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,1200);this.camera.position.set(0,8,-15);
     this.audio=new RaceAudio();this.projectorMode=false;this.lapStartTime=0;this.lastLapTime=0;this.bestLapTime=Infinity;
     this.scene.add(new THREE.HemisphereLight(0xcfe7ff,0x354334,2.0));const sun=new THREE.DirectionalLight(0xffe7c7,2.6);sun.position.set(-90,130,70);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-220;sun.shadow.camera.right=220;sun.shadow.camera.top=220;sun.shadow.camera.bottom=-220;this.scene.add(sun);
-    this.track=new Track(this.scene);this.effects=[];this.effectClock=0;const smokeGeo=new THREE.SphereGeometry(.16,6,5);for(let i=0;i<18;i++){const material=new THREE.MeshBasicMaterial({color:0xcbd2d8,transparent:true,opacity:0,depthWrite:false});const puff=new THREE.Mesh(smokeGeo,material);puff.visible=false;this.scene.add(puff);this.effects.push({mesh:puff,life:0,material});}this.vehicles=[];this.player=null;this.running=false;this.finished=false;this.countdown=0;this.raceTime=0;this.lapTarget=3;this.surface=SURFACES.dry;this.surfaceName="dry";this.last=performance.now();this.acc=0;this.keys={};this.touch={};this.cameraLook=new THREE.Vector3();this.bind();this.populateCars();this.testAutopilot=new URLSearchParams(location.search).has('autotest');window.__apexGame=this;this.resize();requestAnimationFrame(t=>this.frame(t));
+    this.track=new Track(this.scene);this.effects=[];this.effectClock=0;const smokeGeo=new THREE.SphereGeometry(.16,6,5);for(let i=0;i<18;i++){const material=new THREE.MeshBasicMaterial({color:0xcbd2d8,transparent:true,opacity:0,depthWrite:false});const puff=new THREE.Mesh(smokeGeo,material);puff.visible=false;this.scene.add(puff);this.effects.push({mesh:puff,life:0,material});}this.vehicles=[];this.player=null;this.running=false;this.finished=false;this.countdown=0;this.raceTime=0;this.lapTarget=3;this.surface=SURFACES.dry;this.surfaceName="dry";this.last=performance.now();this.acc=0;this.keys={};this.touch={};this.cameraLook=new THREE.Vector3();this.bind();this.populateCars();this.updateGarage();this.testAutopilot=new URLSearchParams(location.search).has('autotest');window.__apexGame=this;this.resize();requestAnimationFrame(t=>this.frame(t));
   }
   populateCars(){const sel=document.querySelector("#carSelect");CARS.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=c.make+" — "+c.name;sel.append(o);});sel.value="6";}
   bind(){
@@ -242,10 +242,15 @@ class ApexGame{
     this.updateGarage();addEventListener("orientationchange",()=>this.updateOrientation());
   }
   resize(){this.renderer.setSize(innerWidth,innerHeight,false);this.camera.aspect=innerWidth/innerHeight;this.camera.updateProjectionMatrix();this.updateOrientation();}
-  updateGarage(){const c=CARS[Number(document.querySelector("#carSelect").value)];const el=document.querySelector("#carStats");if(el)el.innerHTML="<b>"+c.power+" kW</b><span>"+Math.round(c.mass)+" kg</span><span>"+(c.drive||"RWD")+"</span><span>"+c.gears.length+"-speed</span>";}
+  updateGarage(){
+    const c=CARS[Number(document.querySelector("#carSelect").value)]||CARS[6],el=document.querySelector("#carStats");
+    if(el)el.innerHTML="<b>"+c.power+" kW</b><span>"+Math.round(c.mass)+" kg</span><span>"+(c.drive||"RWD")+"</span><span>"+c.gears.length+"-speed</span>";
+    if(!this.running&&this.track){if(this.previewVehicle)this.scene.remove(this.previewVehicle.group);const p=this.track.curve.getPoint(.02),t=this.track.curve.getTangent(.02);this.previewVehicle=new Vehicle(c,this.scene,false,-1);this.previewVehicle.reset(p.x,p.z,Math.atan2(t.x,t.z));}
+  }
   updateOrientation(){const prompt=document.querySelector("#rotatePrompt");if(prompt)prompt.classList.toggle("hidden",!this.running||innerWidth>=innerHeight);}
   async toggleProjector(){this.projectorMode=!this.projectorMode;document.body.classList.toggle("projector-mode",this.projectorMode);try{if(this.projectorMode){if(!document.fullscreenElement)await document.documentElement.requestFullscreen?.();await screen.orientation?.lock?.("landscape");}else if(document.fullscreenElement)await document.exitFullscreen?.();}catch(e){}document.querySelector("#projectorBtn").textContent=this.projectorMode?"EXIT PROJECTOR MODE":"PROJECTOR MODE";this.resize();}
   start(){
+    if(this.previewVehicle){this.scene.remove(this.previewVehicle.group);this.previewVehicle=null;}
     this.vehicles.forEach(v=>this.scene.remove(v.group));this.vehicles=[];
     this.lapTarget=Number(document.querySelector("#lapSelect").value);this.surfaceName=document.querySelector("#surfaceSelect").value;this.surface=SURFACES[this.surfaceName];
     const selected=CARS[Number(document.querySelector("#carSelect").value)];
@@ -256,7 +261,7 @@ class ApexGame{
     document.querySelector("#menu").classList.add("hidden");document.querySelector("#finish").classList.add("hidden");document.querySelector("#hud").classList.remove("hidden");document.querySelector("#touchControls").classList.toggle("hidden",!matchMedia("(pointer: coarse)").matches);
     document.querySelector("#raceMessage").textContent="3";document.querySelector("#lap").innerHTML="1<span>/"+this.lapTarget+"</span>";
   }
-  showMenu(){this.running=false;document.querySelector("#hud").classList.add("hidden");document.querySelector("#finish").classList.add("hidden");document.querySelector("#touchControls").classList.add("hidden");document.querySelector("#menu").classList.remove("hidden");}
+  showMenu(){this.running=false;document.querySelector("#hud").classList.add("hidden");document.querySelector("#finish").classList.add("hidden");document.querySelector("#touchControls").classList.add("hidden");document.querySelector("#menu").classList.remove("hidden");this.updateGarage();}
   resetPlayer(){const p=this.track.curve.getPoint(this.player.progress),t=this.track.curve.getTangent(this.player.progress);this.player.reset(p.x,p.z,Math.atan2(t.x,t.z));}
   input(){
     const gp=navigator.getGamepads?.()[0],key=(...codes)=>codes.some(c=>this.keys[c]);
@@ -305,7 +310,8 @@ class ApexGame{
   }
   endRace(){this.running=false;this.finished=true;this.audio.stop();document.querySelector("#hud").classList.add("hidden");document.querySelector("#touchControls").classList.add("hidden");document.querySelector("#finishTitle").textContent="RACE COMPLETE";document.querySelector("#finishTime").textContent=fmt(this.player.finishTime);document.querySelector("#finishDetail").textContent=this.player.spec.name+" · "+this.lapTarget+" laps · "+this.surfaceName+" surface";document.querySelector("#bestLap").textContent=Number.isFinite(this.bestLapTime)?fmt(this.bestLapTime):"—";document.querySelector("#finishPosition").textContent=document.querySelector("#position").textContent.replace(/<[^>]*>/g,"");document.querySelector("#finish").classList.remove("hidden");this.updateOrientation();}
   updateCamera(dt){
-    if(!this.player)return;const p=this.player,forwardX=Math.sin(p.yaw),forwardZ=Math.cos(p.yaw),speed=Math.hypot(p.vx,p.vz);
+    if(!this.player){if(this.previewVehicle){const v=this.previewVehicle,fx=Math.sin(v.yaw),fz=Math.cos(v.yaw),target=new THREE.Vector3(v.x-fx*10+4,5.2,v.z-fz*10);this.camera.position.lerp(target,1-Math.exp(-2.8*dt));this.camera.lookAt(v.x-2,1,v.z);}return;}
+    const p=this.player,forwardX=Math.sin(p.yaw),forwardZ=Math.cos(p.yaw),speed=Math.hypot(p.vx,p.vz);
     const target=new THREE.Vector3(p.x-forwardX*(10+speed*.045),4.8+speed*.025,p.z-forwardZ*(10+speed*.045));
     this.camera.position.lerp(target,1-Math.exp(-4.2*dt));
     const look=new THREE.Vector3(p.x+forwardX*(4+speed*.025),1.05,p.z+forwardZ*(4+speed*.025));this.camera.lookAt(look);if(this.running)this.audio.update(p);
