@@ -206,7 +206,7 @@ class Track{
 
 class ApexGame{
   constructor(){
-    this.canvas=document.querySelector("#view");this.renderer=new THREE.WebGLRenderer({canvas:this.canvas,antialias:true,powerPreference:"high-performance"});this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;this.renderer.outputColorSpace=THREE.SRGBColorSpace;
+    this.canvas=document.querySelector("#view");this.renderer=new THREE.WebGLRenderer({canvas:this.canvas,antialias:true,powerPreference:"high-performance"});const mobileView=matchMedia("(max-width: 850px)").matches;this.renderer.setPixelRatio(Math.min(devicePixelRatio,mobileView?1.15:1.65));this.renderer.shadowMap.enabled=!mobileView;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;this.renderer.outputColorSpace=THREE.SRGBColorSpace;
     this.scene=new THREE.Scene();this.scene.background=new THREE.Color(0x91a8b4);this.scene.fog=new THREE.Fog(0x91a8b4,180,540);
     this.camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,1200);this.camera.position.set(0,8,-15);
     this.scene.add(new THREE.HemisphereLight(0xcfe7ff,0x354334,2.0));const sun=new THREE.DirectionalLight(0xffe7c7,2.6);sun.position.set(-90,130,70);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-220;sun.shadow.camera.right=220;sun.shadow.camera.top=220;sun.shadow.camera.bottom=-220;this.scene.add(sun);
