@@ -8,6 +8,9 @@ on:
     paths:
       - "browser-game/**"
       - ".github/workflows/browser-game-check.yml"
+concurrency:
+  group: apex-drive-browser-checks
+  cancel-in-progress: true
 jobs:
   syntax:
     runs-on: ubuntu-latest
