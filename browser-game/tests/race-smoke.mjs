@@ -2,11 +2,12 @@ import { chromium } from "playwright";
 
 const browser = await chromium.launch({
   headless: true,
-  args: ["--no-sandbox", "--use-gl=swiftshader", "--enable-webgl"]
+  args: ["--no-sandbox", "--use-gl=swiftshader", "--enable-webgl", "--enable-unsafe-swiftshader"]
 });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const errors = [];
 page.on("pageerror", error => errors.push(error.message));
+page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
 try {
   await page.goto("http://127.0.0.1:8000/?autotest=1", { waitUntil: "networkidle", timeout: 45000 });
   await page.waitForSelector("#startBtn");
@@ -24,6 +25,7 @@ try {
       return p ? { lap: p.lap, progress: p.progress, speed: Math.hypot(p.vx,p.vz), x:p.x, z:p.z, raceTime:g.raceTime } : null;
     });
     console.error("Race did not finish; state:", JSON.stringify(state));
+    console.error("Browser errors:", errors.join(" | "));
     throw error;
   }
   const title = await page.locator("#finishTitle").textContent();
