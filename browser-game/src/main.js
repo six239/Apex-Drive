@@ -229,7 +229,7 @@ class ApexGame{
     this.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,1200);this.camera.position.set(0,8,-15);
     this.audio=new RaceAudio();this.projectorMode=false;this.lapStartTime=0;this.lastLapTime=0;this.bestLapTime=Infinity;
     this.scene.add(new THREE.HemisphereLight(0xcfe7ff,0x354334,2.0));const sun=new THREE.DirectionalLight(0xffe7c7,2.6);sun.position.set(-90,130,70);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-220;sun.shadow.camera.right=220;sun.shadow.camera.top=220;sun.shadow.camera.bottom=-220;this.scene.add(sun);
-    this.track=new Track(this.scene);this.vehicles=[];this.player=null;this.running=false;this.finished=false;this.countdown=0;this.raceTime=0;this.lapTarget=3;this.surface=SURFACES.dry;this.surfaceName="dry";this.last=performance.now();this.acc=0;this.keys={};this.touch={};this.cameraLook=new THREE.Vector3();this.bind();this.populateCars();this.testAutopilot=new URLSearchParams(location.search).has('autotest');window.__apexGame=this;this.resize();requestAnimationFrame(t=>this.frame(t));
+    this.track=new Track(this.scene);this.effects=[];this.effectClock=0;const smokeGeo=new THREE.SphereGeometry(.16,6,5);for(let i=0;i<18;i++){const material=new THREE.MeshBasicMaterial({color:0xcbd2d8,transparent:true,opacity:0,depthWrite:false});const puff=new THREE.Mesh(smokeGeo,material);puff.visible=false;this.scene.add(puff);this.effects.push({mesh:puff,life:0,material});}this.vehicles=[];this.player=null;this.running=false;this.finished=false;this.countdown=0;this.raceTime=0;this.lapTarget=3;this.surface=SURFACES.dry;this.surfaceName="dry";this.last=performance.now();this.acc=0;this.keys={};this.touch={};this.cameraLook=new THREE.Vector3();this.bind();this.populateCars();this.testAutopilot=new URLSearchParams(location.search).has('autotest');window.__apexGame=this;this.resize();requestAnimationFrame(t=>this.frame(t));
   }
   populateCars(){const sel=document.querySelector("#carSelect");CARS.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=c.make+" — "+c.name;sel.append(o);});sel.value="6";}
   bind(){
@@ -278,9 +278,26 @@ class ApexGame{
     else this.raceTime+=dt;
     const input=this.input();
     this.vehicles.forEach((v,i)=>{const cmd=i===0?(this.testAutopilot?this.aiInput(v):input):this.aiInput(v);if(this.countdown>0){cmd.throttle=0;cmd.brake=1;}v.step(dt,cmd,this.track,this.surface);});
+    this.updateEffects(DT);
     // Project each car onto the closed circuit and detect forward lap crossings.
     for(const v of this.vehicles){const n=this.track.nearest(v.x,v.z),raw=n.index/520+n.t/520,prev=v.progress;let p=raw;if(p<.08&&prev>.9){v.lap++;if(v.player){this.lastLapTime=this.raceTime-this.lapStartTime;this.bestLapTime=Math.min(this.bestLapTime,this.lastLapTime);this.lapStartTime=this.raceTime;}if(v.player&&v.lap>=this.lapTarget&&!v.finished){v.finished=true;v.finishTime=this.raceTime;this.endRace();}}v.progress=p;}
     this.updateHUD();
+  }
+  updateEffects(dt){
+    if(this.player&&this.running){
+      this.effectClock+=dt;
+      const slip=Math.max(...this.player.wheelSlipRatio.map(Math.abs));
+      if(this.effectClock>.065&&(slip>.24||Math.abs(this.player.lastAy)>5)){
+        this.effectClock=0;const p=this.player,co=Math.cos(p.yaw),si=Math.sin(p.yaw);
+        for(const side of [-1,1]){
+          const puff=this.effects.find(x=>x.life<=0);if(!puff)break;
+          const lx=side*p.spec.track*.5,lz=-p.wb*.39;
+          puff.mesh.position.set(p.x+co*lx+si*lz,.42,p.z-si*lx+co*lz);
+          puff.mesh.scale.setScalar(.55);puff.life=.7;puff.mesh.visible=true;
+        }
+      }
+    }
+    for(const puff of this.effects){if(puff.life<=0)continue;puff.life-=dt;puff.mesh.position.y+=dt*.55;puff.mesh.scale.multiplyScalar(1+dt*1.25);puff.material.opacity=Math.max(0,puff.life/.7*.22);if(puff.life<=0)puff.mesh.visible=false;}
   }
   updateHUD(){
     const p=this.player;if(!p)return;const speed=Math.round(Math.hypot(p.vx,p.vz)*3.6);document.querySelector("#speed").textContent=String(speed).padStart(3,"0");document.querySelector("#gear").textContent=p.gear;document.querySelector("#rpm").textContent=Math.round(p.rpm);document.querySelector("#rpmBar").style.width=clamp(p.rpm/p.spec.redline*100,0,100)+"%";document.querySelector("#timer").textContent=fmt(this.raceTime);document.querySelector("#lap").innerHTML=Math.min(p.lap+1,this.lapTarget)+"<span>/"+this.lapTarget+"</span>";
