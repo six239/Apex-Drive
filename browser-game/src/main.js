@@ -52,7 +52,7 @@ class Vehicle {
     box(width*.78,.08,.12,new THREE.MeshStandardMaterial({color:0x171b20}),0,.35,-length*.48);
     if(s.downforce>.9){box(width*.7,.045,.38,paint,0,1.05,-length*.47);box(.05,.24,.08,paint,-width*.3,.94,-length*.47);box(.05,.24,.08,paint,width*.3,.94,-length*.47);}
     this.wheels=[];
-    for(const z of [-this.wb*.39,this.wb*.39])for(const x of [-s.track/2,s.track/2]){
+    for(const z of [this.wb*.39,-this.wb*.39])for(const x of [-s.track/2,s.track/2]){
       const wheel=new THREE.Group();wheel.position.set(x,.34,z);this.group.add(wheel);
       const tire=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.22,18),rubber);tire.rotation.z=Math.PI/2;tire.castShadow=true;wheel.add(tire);
       const rim=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.225,12),alloy);rim.rotation.z=Math.PI/2;wheel.add(rim);
@@ -120,7 +120,7 @@ class Vehicle {
       const wheelDrive=isDriven?wheelTorque:0;
       const slip=(this.wheelOmega[i]*radius-localSpeed)/Math.max(2,Math.abs(localSpeed));
       this.wheelSlipRatio[i]=clamp(slip,-3,3);
-      const normal=axleLoads[i], mu=axleMu[i]*sf.mu/Math.max(.01,SURFACES.dry.mu);
+      const normal=axleLoads[i], mu=axleMu[i];
       const lateralPerWheel=(i<2?fyF:fyR)*.5;
       const maxLong=Math.sqrt(Math.max(0,(mu*normal)**2-lateralPerWheel**2));
       const fxRaw=clamp(kLong*this.wheelSlipRatio[i],-maxLong,maxLong);
@@ -257,7 +257,7 @@ class ApexGame{
     this.updateHUD();
   }
   updateHUD(){
-    const p=this.player;if(!p)return;const speed=Math.round(Math.abs(p.vz)*3.6);document.querySelector("#speed").textContent=String(speed).padStart(3,"0");document.querySelector("#gear").textContent=p.gear;document.querySelector("#rpm").textContent=Math.round(p.rpm);document.querySelector("#rpmBar").style.width=clamp(p.rpm/p.spec.redline*100,0,100)+"%";document.querySelector("#timer").textContent=fmt(this.raceTime);document.querySelector("#lap").innerHTML=Math.min(p.lap+1,this.lapTarget)+"<span>/"+this.lapTarget+"</span>";
+    const p=this.player;if(!p)return;const speed=Math.round(Math.hypot(p.vx,p.vz)*3.6);document.querySelector("#speed").textContent=String(speed).padStart(3,"0");document.querySelector("#gear").textContent=p.gear;document.querySelector("#rpm").textContent=Math.round(p.rpm);document.querySelector("#rpmBar").style.width=clamp(p.rpm/p.spec.redline*100,0,100)+"%";document.querySelector("#timer").textContent=fmt(this.raceTime);document.querySelector("#lap").innerHTML=Math.min(p.lap+1,this.lapTarget)+"<span>/"+this.lapTarget+"</span>";
     const sorted=[...this.vehicles].sort((a,b)=>(b.lap+b.progress)-(a.lap+a.progress));document.querySelector("#position").innerHTML=(sorted.indexOf(p)+1)+"<span>/"+this.vehicles.length+"</span>";
   }
   endRace(){this.running=false;this.finished=true;document.querySelector("#hud").classList.add("hidden");document.querySelector("#touchControls").classList.add("hidden");document.querySelector("#finishTitle").textContent="FINISH";document.querySelector("#finishTime").textContent=fmt(this.player.finishTime);document.querySelector("#finishDetail").textContent=this.player.spec.name+" · "+this.lapTarget+" laps · "+this.surfaceName+" surface";document.querySelector("#finish").classList.remove("hidden");}
