@@ -12,11 +12,20 @@ try {
   await page.waitForSelector("#startBtn");
   await page.selectOption("#lapSelect", "1");
   await page.click("#startBtn");
-  await page.waitForFunction(
-    () => !document.querySelector("#finish").classList.contains("hidden"),
-    undefined,
-    { timeout: 120000 }
-  );
+  try {
+    await page.waitForFunction(
+      () => !document.querySelector("#finish").classList.contains("hidden"),
+      undefined,
+      { timeout: 120000 }
+    );
+  } catch (error) {
+    const state = await page.evaluate(() => {
+      const g = window.__apexGame, p = g?.player;
+      return p ? { lap: p.lap, progress: p.progress, speed: Math.hypot(p.vx,p.vz), x:p.x, z:p.z, raceTime:g.raceTime } : null;
+    });
+    console.error("Race did not finish; state:", JSON.stringify(state));
+    throw error;
+  }
   const title = await page.locator("#finishTitle").textContent();
   const time = await page.locator("#finishTime").textContent();
   if (!title?.includes("RACE COMPLETE")) throw new Error("Finish panel did not report race completion");
