@@ -2,7 +2,7 @@
 
 **Language:** JavaScript (ES modules)  
 **Renderer:** Three.js / WebGL  
-**Status:** investor-demo prototype; browser-tested race flow, not a finished commercial game.
+**Status:** investor-demo prototype; automated browser race test is being validated, not a finished commercial game.
 
 ## Run locally
 
@@ -36,7 +36,9 @@ Three.js is loaded from jsDelivr through an import map; an internet connection i
 - Sixteen configurable vehicle profiles inspired by the requested manufacturer categories.
 - Race setup for car, lap count and dry/wet/gravel surface.
 - Speed, gear, RPM, lap, timer and position HUD; finish panel with best-lap and position summary.
+- Garage menu with selected-car 3D preview and vehicle specifications.
 - Improved procedural body details, wheel rims/discs/spokes, lighting, brake-light response and speed-sensitive chase camera.
+- Lightweight tire-smoke particles during high-slip driving.
 - One-lap quick-demo option for a shorter presentation.
 - Fixed 1/120 s simulation step with accumulator and frame-rate-independent rendering.
 
@@ -72,4 +74,4 @@ The browser project is isolated in `browser-game/`. Existing `CustomEngine/`, `U
 
 ## Automated check
 
-GitHub Actions runs `node --check` and a Chromium browser smoke test. The browser test starts a one-lap race in test autopilot mode and verifies that the finish panel and race time appear. This validates the browser race flow in CI, but does not replace hands-on testing on the Redmi 15C, projector, and real touch input.
+GitHub Actions runs `node --check` and a Chromium browser smoke test. The browser test starts a one-lap race in test autopilot mode and verifies that the finish panel and race time appear. A successful CI run is required before treating this as verified; it does not replace hands-on testing on the Redmi 15C, projector, and real touch input.
