@@ -10,14 +10,14 @@ const CARS = [
   {name:"Maserati MC20-inspired",make:"Maserati",mass:1500,power:463,peak:7500,redline:8000,drag:.32,area:2.0,downforce:1.45,wheelbase:2.70,track:1.65,lf:1.16,grip:1.12,gears:[3.13,2.05,1.59,1.24,1,.83],final:3.45,color:0x287b75},
   {name:"Ferrari 488-inspired",make:"Ferrari",mass:1475,power:492,peak:8000,redline:8500,drag:.33,area:2.0,downforce:1.8,wheelbase:2.65,track:1.67,lf:1.15,grip:1.17,gears:[3.08,2.19,1.63,1.29,1.03,.84],final:3.44,color:0xc31d22},
   {name:"Porsche 911-inspired",make:"Porsche",mass:1515,power:331,peak:6500,redline:7400,drag:.29,area:2.0,downforce:1.45,wheelbase:2.45,track:1.59,lf:1.05,grip:1.16,gears:[3.75,2.38,1.72,1.34,1.08,.88],final:3.02,color:0xd6c8a3},
-  {name:"Subaru WRX STI-inspired",make:"Subaru",mass:1535,power:221,peak:6000,redline:6800,drag:.36,area:2.15,downforce:.65,wheelbase:2.65,track:1.53,lf:1.13,grip:1.02,gears:[3.64,2.24,1.52,1.14,.83,.67],final:3.9,color:0x2354b7},
-  {name:"Mitsubishi Evo-inspired",make:"Mitsubishi",mass:1560,power:217,peak:6500,redline:7000,drag:.36,area:2.12,downforce:.7,wheelbase:2.65,track:1.51,lf:1.13,grip:1.04,gears:[3.79,2.36,1.69,1.2,.91,.72],final:4.53,color:0x777d88},
+  {name:"Subaru WRX STI-inspired",make:"Subaru",drive:"AWD",mass:1535,power:221,peak:6000,redline:6800,drag:.36,area:2.15,downforce:.65,wheelbase:2.65,track:1.53,lf:1.13,grip:1.02,gears:[3.64,2.24,1.52,1.14,.83,.67],final:3.9,color:0x2354b7},
+  {name:"Mitsubishi Evo-inspired",make:"Mitsubishi",drive:"AWD",mass:1560,power:217,peak:6500,redline:7000,drag:.36,area:2.12,downforce:.7,wheelbase:2.65,track:1.51,lf:1.13,grip:1.04,gears:[3.79,2.36,1.69,1.2,.91,.72],final:4.53,color:0x777d88},
   {name:"Toyota GR Supra-inspired",make:"Toyota",mass:1495,power:285,peak:5800,redline:7000,drag:.32,area:2.05,downforce:.95,wheelbase:2.47,track:1.59,lf:1.06,grip:1.08,gears:[5.25,3.36,2.17,1.72,1.32,1,.82],final:3.15,color:0xe0a12b},
-  {name:"Nissan GT-R-inspired",make:"Nissan",mass:1740,power:419,peak:6400,redline:7000,drag:.32,area:2.15,downforce:1.35,wheelbase:2.78,track:1.60,lf:1.2,grip:1.13,gears:[4.06,2.30,1.59,1.21,1,.86],final:3.70,color:0x4b5260},
+  {name:"Nissan GT-R-inspired",make:"Nissan",drive:"AWD",mass:1740,power:419,peak:6400,redline:7000,drag:.32,area:2.15,downforce:1.35,wheelbase:2.78,track:1.60,lf:1.2,grip:1.13,gears:[4.06,2.30,1.59,1.21,1,.86],final:3.70,color:0x4b5260},
   {name:"Mazda RX-7-inspired",make:"Mazda",mass:1280,power:206,peak:7000,redline:8000,drag:.31,area:1.95,downforce:.8,wheelbase:2.43,track:1.46,lf:1.02,grip:1.03,gears:[3.48,2.02,1.39,1,.76],final:4.1,color:0xb32429},
   {name:"Lexus LFA-inspired",make:"Lexus",mass:1480,power:412,peak:8700,redline:9000,drag:.31,area:2.0,downforce:1.4,wheelbase:2.60,track:1.58,lf:1.12,grip:1.13,gears:[3.23,2.19,1.61,1.23,1,.8],final:3.13,color:0xddd9cc},
-  {name:"Jeep Trackhawk-inspired",make:"Jeep",mass:2350,power:527,peak:6000,redline:6500,drag:.42,area:2.75,downforce:.35,wheelbase:2.92,track:1.67,lf:1.27,grip:.91,gears:[4.71,3.14,2.1,1.67,1.28,1,.84],final:3.7,color:0x54644c},
-  {name:"Range Rover Sport-inspired",make:"Range Rover",mass:2240,power:390,peak:5500,redline:6500,drag:.39,area:2.65,downforce:.4,wheelbase:2.92,track:1.68,lf:1.28,grip:.9,gears:[4.17,2.68,1.8,1.39,1, .83],final:3.3,color:0x323d48},
+  {name:"Jeep Trackhawk-inspired",make:"Jeep",drive:"AWD",mass:2350,power:527,peak:6000,redline:6500,drag:.42,area:2.75,downforce:.35,wheelbase:2.92,track:1.67,lf:1.27,grip:.91,gears:[4.71,3.14,2.1,1.67,1.28,1,.84],final:3.7,color:0x54644c},
+  {name:"Range Rover Sport-inspired",make:"Range Rover",drive:"AWD",mass:2240,power:390,peak:5500,redline:6500,drag:.39,area:2.65,downforce:.4,wheelbase:2.92,track:1.68,lf:1.28,grip:.9,gears:[4.17,2.68,1.8,1.39,1, .83],final:3.3,color:0x323d48},
   {name:"Opel GT-inspired",make:"Opel",mass:1370,power:221,peak:5900,redline:6800,drag:.33,area:1.98,downforce:.7,wheelbase:2.60,track:1.55,lf:1.1,grip:1.0,gears:[3.82,2.05,1.36,1.03,.82],final:3.55,color:0x9b9d9e}
 ];
 const G=9.81, DT=1/120, AIR=1.225, CG=.52, TIRE_C=88000, BRAKE_MAX=12500;
@@ -30,7 +30,7 @@ const fmt=t=>{const m=Math.floor(t/60),s=(t%60).toFixed(3).padStart(6,"0");retur
 class Vehicle {
   constructor(spec,scene,player=false,index=0){
     this.spec=spec;this.player=player;this.index=index;this.mass=spec.mass;this.wb=spec.wheelbase;this.lf=spec.lf;this.lr=this.wb-this.lf;
-    this.x=0;this.z=0;this.yaw=0;this.vx=0;this.vz=0;this.r=0;this.steer=0;this.throttle=0;this.brake=0;this.handbrake=0;this.gear=1;this.rpm=900;this.damage=0;this.progress=0;this.lap=0;this.finished=false;this.finishTime=0;this.susp=[0,0,0,0];this.suspV=[0,0,0,0];this.lastAx=0;this.lastAy=0;this.surface=SURFACES.dry;
+    this.x=0;this.z=0;this.yaw=0;this.vx=0;this.vz=0;this.r=0;this.steer=0;this.throttle=0;this.brake=0;this.handbrake=0;this.gear=1;this.rpm=900;this.damage=0;this.progress=0;this.lap=0;this.finished=false;this.finishTime=0;this.susp=[0,0,0,0];this.suspV=[0,0,0,0];this.wheelOmega=[0,0,0,0];this.wheelSlipRatio=[0,0,0,0];this.lastAx=0;this.lastAy=0;this.surface=SURFACES.dry;
     this.group=new THREE.Group();this.body=new THREE.Group();this.group.add(this.body);this.buildMesh(scene);
   }
   buildMesh(scene){
@@ -60,6 +60,7 @@ class Vehicle {
     }
     scene.add(this.group);
   }
+  drivenWheelIndices(){const d=this.spec.drive||"RWD";return d==="AWD"?[0,1,2,3]:d==="FWD"?[0,1]:[2,3];}
   torqueAt(rpm){
     const s=this.spec, n=rpm/s.peak;
     // Smooth naturally aspirated/turbo-like curve, normalized to catalogue peak power.
@@ -68,7 +69,7 @@ class Vehicle {
     return s.power*1000/omega*shape;
   }
   shift(dt){
-    const s=this.spec, ratio=s.gears[this.gear-1]||s.gears[0], wheelRpm=Math.abs(this.vz)/(2*Math.PI*.34)*60*ratio*s.final;
+    const s=this.spec, ratio=s.gears[this.gear-1]||s.gears[0], driven=this.drivenWheelIndices(), avg=driven.reduce((n,i)=>n+Math.abs(this.wheelOmega[i]),0)/Math.max(1,driven.length), wheelRpm=avg*60/(2*Math.PI)*ratio*s.final;
     this.rpm=clamp(Math.max(900,wheelRpm),900,s.redline+350);
     if(this.rpm>s.redline*.985&&this.gear<s.gears.length)this.gear++;
     else if(this.rpm<2500&&this.gear>1&&this.throttle<.7)this.gear--;
@@ -107,12 +108,29 @@ class Vehicle {
     // Linear cornering stiffness transitions to a friction-limited brush-like tire force.
     let fyF=clamp(-TIRE_C*alphaF,-frontMu*frontLoad,frontMu*frontLoad);
     let fyR=clamp(-TIRE_C*alphaR,-rearMu*rearLoad,rearMu*rearLoad);
-    const brakeSign=Math.sign(this.vz||1), brake=brakeForce*brakeSign;
-    const rolling=sf.rolling*this.mass*G*Math.sign(this.vz);
-    const fx=drive-brake-drag*brakeSign-rolling;
-    // Simplified open/limited-slip differential: rear-drive torque is biased but capped by axle grip.
-    const drivenGrip=rearMu*rearLoad;
-    const longitudinal=clamp(fx,-this.mass*G*1.3,Math.max(0,drivenGrip));
+    const brakeSign=Math.sign(this.vz||1), rolling=sf.rolling*this.mass*G*Math.sign(this.vz);
+    // Four independent wheel rotational states produce longitudinal slip ratio and tire force.
+    // This is a compact single-track approximation; wheel torque is split by the selected drive layout.
+    const driven=this.drivenWheelIndices(), wheelTorque=engineT*ratio*s.final*.88*this.throttle*(1-this.damage*.45)/Math.max(1,driven.length);
+    const axleLoads=[frontLoad/2,frontLoad/2,rearLoad/2,rearLoad/2], axleMu=[frontMu,frontMu,rearMu,rearMu];
+    const longitudinalWheel=[0,0,0,0], wheelI=1.05, radius=.34, kLong=52000;
+    for(let i=0;i<4;i++){
+      const isDriven=driven.includes(i), localSpeed=this.vz+(i<2?1:-1)*this.r*s.track*.5;
+      const brakeTorque=brakeForce*.25*radius;
+      const wheelDrive=isDriven?wheelTorque:0;
+      const slip=(this.wheelOmega[i]*radius-localSpeed)/Math.max(2,Math.abs(localSpeed));
+      this.wheelSlipRatio[i]=clamp(slip,-3,3);
+      const normal=axleLoads[i], mu=axleMu[i]*sf.mu/Math.max(.01,SURFACES.dry.mu);
+      const lateralPerWheel=(i<2?fyF:fyR)*.5;
+      const maxLong=Math.sqrt(Math.max(0,(mu*normal)**2-lateralPerWheel**2));
+      const fxRaw=clamp(kLong*this.wheelSlipRatio[i],-maxLong,maxLong);
+      longitudinalWheel[i]=fxRaw;
+      const brakeSignWheel=Math.sign(this.wheelOmega[i]||localSpeed||1);
+      const netTorque=wheelDrive-fxRaw*radius-brakeTorque*brakeSignWheel;
+      this.wheelOmega[i]+=netTorque/wheelI*dt;
+      if(!isDriven&&Math.abs(localSpeed)<.2)this.wheelOmega[i]=0;
+    }
+    const longitudinal=longitudinalWheel.reduce((a,b)=>a+b,0)-drag*brakeSign-rolling;
     const ax=longitudinal/this.mass;
     const ay=(fyF+fyR)/this.mass;
     const yawAcc=(fyF*this.lf-fyR*this.lr)/(this.mass*.5*(s.track*s.track+wb*wb));
@@ -145,7 +163,7 @@ class Vehicle {
     this.body.rotation.z=clamp(-this.lastAy*.012,-.11,.11);this.body.rotation.x=clamp(this.lastAx*.008,-.08,.08);
     this.wheels.forEach(w=>{if(w.front)w.mesh.rotation.y=this.steer;});
   }
-  reset(x,z,yaw){this.x=x;this.z=z;this.yaw=yaw;this.vx=0;this.vz=0;this.r=0;this.lastAx=0;this.lastAy=0;this.damage=0;this.gear=1;this.rpm=900;this.syncVisual();}
+  reset(x,z,yaw){this.x=x;this.z=z;this.yaw=yaw;this.vx=0;this.vz=0;this.r=0;this.wheelOmega.fill(0);this.wheelSlipRatio.fill(0);this.lastAx=0;this.lastAy=0;this.damage=0;this.gear=1;this.rpm=900;this.syncVisual();}
 }
 
 class Track{
