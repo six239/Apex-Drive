@@ -64,3 +64,8 @@ This is a runnable browser racing prototype, not the complete feature set descri
 ## Repository
 
 The browser project is isolated in `browser-game/`. Existing `CustomEngine/`, `UnityProject/`, and other repository content is preserved.
+
+
+## Automated check
+
+GitHub Actions runs `node --check` against `src/main.js` whenever this folder changes. This validates JavaScript syntax; it does not replace an in-browser gameplay test.
