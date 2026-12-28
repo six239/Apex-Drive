@@ -229,7 +229,7 @@ class ApexGame{
     this.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,1200);this.camera.position.set(0,8,-15);
     this.audio=new RaceAudio();this.projectorMode=false;this.lapStartTime=0;this.lastLapTime=0;this.bestLapTime=Infinity;
     this.scene.add(new THREE.HemisphereLight(0xcfe7ff,0x354334,2.0));const sun=new THREE.DirectionalLight(0xffe7c7,2.6);sun.position.set(-90,130,70);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-220;sun.shadow.camera.right=220;sun.shadow.camera.top=220;sun.shadow.camera.bottom=-220;this.scene.add(sun);
-    this.track=new Track(this.scene);this.vehicles=[];this.player=null;this.running=false;this.finished=false;this.countdown=0;this.raceTime=0;this.lapTarget=3;this.surface=SURFACES.dry;this.surfaceName="dry";this.last=performance.now();this.acc=0;this.keys={};this.touch={};this.cameraLook=new THREE.Vector3();this.bind();this.populateCars();this.resize();requestAnimationFrame(t=>this.frame(t));
+    this.track=new Track(this.scene);this.vehicles=[];this.player=null;this.running=false;this.finished=false;this.countdown=0;this.raceTime=0;this.lapTarget=3;this.surface=SURFACES.dry;this.surfaceName="dry";this.last=performance.now();this.acc=0;this.keys={};this.touch={};this.cameraLook=new THREE.Vector3();this.bind();this.populateCars();this.testAutopilot=new URLSearchParams(location.search).has('autotest');window.__apexGame=this;this.resize();requestAnimationFrame(t=>this.frame(t));
   }
   populateCars(){const sel=document.querySelector("#carSelect");CARS.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=c.make+" — "+c.name;sel.append(o);});sel.value="6";}
   bind(){
@@ -277,7 +277,7 @@ class ApexGame{
     if(this.countdown>0){this.countdown-=dt;document.querySelector("#raceMessage").textContent=this.countdown>2?"3":this.countdown>1?"2":this.countdown>.15?"1":"GO!";if(this.countdown<=0)document.querySelector("#raceMessage").textContent="";}
     else this.raceTime+=dt;
     const input=this.input();
-    this.vehicles.forEach((v,i)=>{const cmd=i===0?input:this.aiInput(v);if(this.countdown>0){cmd.throttle=0;cmd.brake=1;}v.step(dt,cmd,this.track,this.surface);});
+    this.vehicles.forEach((v,i)=>{const cmd=i===0?(this.testAutopilot?this.aiInput(v):input):this.aiInput(v);if(this.countdown>0){cmd.throttle=0;cmd.brake=1;}v.step(dt,cmd,this.track,this.surface);});
     // Project each car onto the closed circuit and detect forward lap crossings.
     for(const v of this.vehicles){const n=this.track.nearest(v.x,v.z),raw=n.index/520+n.t/520,prev=v.progress;let p=raw;if(p<.08&&prev>.9){v.lap++;if(v.player){this.lastLapTime=this.raceTime-this.lapStartTime;this.bestLapTime=Math.min(this.bestLapTime,this.lastLapTime);this.lapStartTime=this.raceTime;}if(v.player&&v.lap>=this.lapTarget&&!v.finished){v.finished=true;v.finishTime=this.raceTime;this.endRace();}}v.progress=p;}
     this.updateHUD();
