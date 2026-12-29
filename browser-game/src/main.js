@@ -86,7 +86,7 @@ class Vehicle {
   }
   step(dt,input,track,surface){
     this.surface=surface;const s=this.spec, v=Math.hypot(this.vx,this.vz), speed=Math.max(0.5,Math.abs(this.vz)), wb=this.wb;
-    const steerCmd=clamp(input.steer,-1,1), steerMax=.53*smooth(0,24,v);this.steer+=clamp(steerCmd*steerMax-this.steer,-dt*2.8,dt*2.8);
+    const steerCmd=clamp(input.steer,-1,1), steerMax=.53*(1-.38*smooth(0,45,v));this.steer+=clamp(steerCmd*steerMax-this.steer,-dt*2.8,dt*2.8);
     this.throttle=input.throttle;this.brake=input.brake;this.handbrake=input.handbrake;
     this.shift(dt);
     const ratio=s.gears[this.gear-1]||1, engineT=this.torqueAt(this.rpm), driveForce=engineT*ratio*s.final*.88/.34;
@@ -207,7 +207,7 @@ class Track{
   }
   nearest(x,z){
     let best=Infinity,result=null;
-    for(let i=0;i<this.samples.length-1;i++){const a=this.samples[i],b=this.samples[i+1],dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz,t=clamp(((x-a.x)*dx+(z-a.z)*dz)/l,0,1),px=a.x+t*dx,pz=a.z+t*dz,ex=x-px,ez=z-pz,d=Math.hypot(ex,ez);if(d<best){best=d;const len=Math.hypot(dx,dz);result={x:px,z:pz,distance:d,nx:-dz/len,nz:dx/len,index:i,t};}}
+    for(let i=0;i<this.samples.length-1;i++){const a=this.samples[i],b=this.samples[i+1],dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz;if(l<1e-8)continue;const t=clamp(((x-a.x)*dx+(z-a.z)*dz)/l,0,1),px=a.x+t*dx,pz=a.z+t*dz,ex=x-px,ez=z-pz,d=Math.hypot(ex,ez);if(d<best){best=d;const len=Math.sqrt(l);result={x:px,z:pz,distance:d,nx:-dz/len,nz:dx/len,index:i,t};}}
     return result;
   }
   // nearest() reports Catmull-Rom parameter progress, so AI targets use getPoint(), not arc length.
@@ -286,7 +286,7 @@ class ApexGame{
   }
   aiInput(v){
     const near=this.track.nearest(v.x,v.z),idx=near.index/520,target=this.track.pointAt(idx+.014),dx=target.x-v.x,dz=target.z-v.z,desired=Math.atan2(dx,dz),err=Math.atan2(Math.sin(desired-v.yaw),Math.cos(desired-v.yaw));
-    const steer=clamp(err*1.8,-1,1),targetSpeed=18.5-(Math.abs(err)*7),speed=Math.abs(v.vz);
+    const steer=clamp(err*2.25,-1,1),targetSpeed=18.5-(Math.abs(err)*7),speed=Math.hypot(v.vx,v.vz);
     const throttle=clamp((targetSpeed-speed)*.22,0,1),brake=speed>targetSpeed+1.2?clamp((speed-targetSpeed)*.12,.12,.65):0;
     return{steer,throttle,brake,handbrake:0};
   }
