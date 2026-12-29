@@ -6,6 +6,8 @@ An original, mobile-first 3D open-world racing game planned for Android, using U
 
 ## Project documents
 - [Complete game requirements](GAME_DESIGN.md)
+- [Engineering rules and done criteria](AGENTS.md)
+- [Staged roadmap for the January 20 demo](DEMO_ROADMAP.md)
 - [Android build and device QA plan](BUILD_AND_TEST.md)
 - [Unity integration/setup guide](UnityProject/UNITY_SETUP.md)
 - [Generated city map reference and asset notes](Assets/Reference/README.md)
