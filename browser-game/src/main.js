@@ -34,15 +34,17 @@ class Vehicle {
     this.group=new THREE.Group();this.body=new THREE.Group();this.group.add(this.body);this.buildMesh(scene);
   }
   buildMesh(scene){
-    const s=this.spec, paint=new THREE.MeshStandardMaterial({color:s.color,metalness:.68,roughness:.27}), glass=new THREE.MeshStandardMaterial({color:0x101c29,metalness:.45,roughness:.12}), rubber=new THREE.MeshStandardMaterial({color:0x101216,roughness:.88}), alloy=new THREE.MeshStandardMaterial({color:0xaab3bd,metalness:.85,roughness:.22}), lamp=new THREE.MeshStandardMaterial({color:0xdff5ff,emissive:0x8dbbff,emissiveIntensity:1.4});
+    const s=this.spec, paint=new THREE.MeshStandardMaterial({color:s.color,metalness:.48,roughness:.24}), glass=new THREE.MeshPhysicalMaterial({color:0x142332,metalness:.22,roughness:.12,clearcoat:1,clearcoatRoughness:.08}), rubber=new THREE.MeshStandardMaterial({color:0x090b0e,roughness:.94}), alloy=new THREE.MeshStandardMaterial({color:0xc5ced8,metalness:.9,roughness:.2}), lamp=new THREE.MeshStandardMaterial({color:0xdff5ff,emissive:0x8dbbff,emissiveIntensity:2.1});
     const box=(w,h,d,mat,x,y,z,group=this.body)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;group.add(m);return m;};
     // Procedural 3D body shell: dimensions and roof/bonnet proportions vary per catalogue entry.
     const length=s.wb+1.25,width=s.track+.24;
-    box(width,.34,length,paint,0,.52,0);
-    box(width*.91,.16,length*.34,paint,0,.72,-length*.26);
-    const cabin=box(width*.76,.42,length*.37,glass,0,.91,.02);
+    box(width,.38,length,paint,0,.55,0);
+    box(width*.94,.17,length*.34,paint,0,.76,-length*.27);
+    const cabin=box(width*.76,.46,length*.37,glass,0,.96,.02);
     cabin.scale.z=s.make==="Porsche"?.9:1;
-    box(width*.8,.13,length*.22,paint,0,.7,length*.27);
+    box(width*.8,.15,length*.22,paint,0,.75,length*.27);
+    box(width*.70,.12,length*.16,paint,0,1.19,-.015);
+    for(const side of [-1,1])box(.10,.20,length*.70,paint,side*(width*.46),.48,0);
     box(width*.94,.1,.17,paint,0,.55,length*.5);
     box(width*.88,.1,.16,paint,0,.55,-length*.5);
     // Sculpted glass, bumpers, grille, mirrors and aero details.
@@ -189,13 +191,18 @@ class Track{
     const verts=[],uv=[],indices=[],left=[],right=[];
     for(let i=0;i<=520;i++){const p=this.curve.getPoint(i/520),t=this.curve.getTangent(i/520).normalize(),n=new THREE.Vector3(-t.z,0,t.x);const l=p.clone().addScaledVector(n,this.width/2),r=p.clone().addScaledVector(n,-this.width/2);left.push(l);right.push(r);verts.push(l.x,.015,l.z,r.x,.015,r.z);uv.push(0,i/520*24,1,i/520*24);if(i<520){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2);}}
     const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(verts,3));geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));geo.setIndex(indices);geo.computeVertexNormals();
-    const asphalt=new THREE.MeshStandardMaterial({color:0x252a30,roughness:.96,side:THREE.DoubleSide});const road=new THREE.Mesh(geo,asphalt);road.receiveShadow=true;scene.add(road);
+    const noiseCanvas=document.createElement("canvas");noiseCanvas.width=128;noiseCanvas.height=128;
+    const nctx=noiseCanvas.getContext("2d"),pixels=nctx.createImageData(128,128);
+    for(let k=0;k<pixels.data.length;k+=4){const n=34+Math.random()*30;pixels.data[k]=n;pixels.data[k+1]=n+1;pixels.data[k+2]=n+3;pixels.data[k+3]=255;}
+    nctx.putImageData(pixels,0,0);const asphaltMap=new THREE.CanvasTexture(noiseCanvas);asphaltMap.wrapS=THREE.RepeatWrapping;asphaltMap.wrapT=THREE.RepeatWrapping;asphaltMap.repeat.set(2,24);asphaltMap.colorSpace=THREE.SRGBColorSpace;
+    const asphalt=new THREE.MeshStandardMaterial({color:0x858b92,map:asphaltMap,roughness:1,side:THREE.DoubleSide});const road=new THREE.Mesh(geo,asphalt);road.receiveShadow=true;scene.add(road);
     const edgeMat=new THREE.MeshStandardMaterial({color:0xd9dce0,roughness:.75});
     for(const side of [left,right]){const g=new THREE.BufferGeometry().setFromPoints(side.map(p=>new THREE.Vector3(p.x,.04,p.z)));scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0xe4e8ed})));const barrierGeo=new THREE.BufferGeometry();const bp=[];for(const p of side)bp.push(p.x,.6,p.z,p.x,1.2,p.z);const bi=[];for(let i=0;i<side.length-1;i++){const a=i*2;bi.push(a,a+1,a+2,a+1,a+3,a+2);}barrierGeo.setAttribute("position",new THREE.Float32BufferAttribute(bp,3));barrierGeo.setIndex(bi);barrierGeo.computeVertexNormals();scene.add(new THREE.Mesh(barrierGeo,new THREE.MeshStandardMaterial({color:0x59616a,metalness:.5,roughness:.7,side:THREE.DoubleSide})));}
     // Kerbs are short alternating red/white blocks at both road edges.
     for(let i=0;i<520;i+=4){for(const side of [left,right]){const p=side[i],q=side[Math.min(i+2,520)],g=new THREE.BufferGeometry().setFromPoints([p,q]);scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:(i/4)%2?0xf1f1f1:0xe33b3b})));}}
     const ground=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({color:0x263a30,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
-    const grid=new THREE.GridHelper(800,80,0x34463b,0x34463b);grid.position.y=-.1;scene.add(grid);
+    const dashMat=new THREE.MeshBasicMaterial({color:0xe8e9e5});
+    for(let i=8;i<520;i+=18){const a=this.curve.getPoint(i/520),t=this.curve.getTangent(i/520),dash=new THREE.Mesh(new THREE.BoxGeometry(.13,.025,3.1),dashMat);dash.position.set(a.x,.055,a.z);dash.rotation.y=Math.atan2(t.x,t.z);scene.add(dash);}
     // Start/finish stripe across the circuit.
     const p=this.curve.getPoint(0),t=this.curve.getTangent(0),n=new THREE.Vector3(-t.z,0,t.x);
     const stripe=new THREE.Mesh(new THREE.BoxGeometry(this.width,.025,.9),new THREE.MeshBasicMaterial({color:0xffffff}));stripe.position.set(p.x,.045,p.z);stripe.rotation.y=Math.atan2(n.x,n.z);scene.add(stripe);
@@ -226,9 +233,9 @@ class ApexGame{
   constructor(){
     this.canvas=document.querySelector("#view");this.renderer=new THREE.WebGLRenderer({canvas:this.canvas,antialias:true,powerPreference:"high-performance"});const mobileView=matchMedia("(max-width: 850px)").matches;this.renderer.setPixelRatio(Math.min(devicePixelRatio,mobileView?1.15:1.65));this.renderer.shadowMap.enabled=!mobileView;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;this.renderer.outputColorSpace=THREE.SRGBColorSpace;
     this.scene=new THREE.Scene();this.scene.background=new THREE.Color(0x91a8b4);this.scene.fog=new THREE.Fog(0x91a8b4,180,540);
-    this.camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,1200);this.camera.position.set(0,8,-15);
+    this.camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,1200);this.camera.position.set(0,8,-15);
     this.audio=new RaceAudio();this.projectorMode=false;this.lapStartTime=0;this.lastLapTime=0;this.bestLapTime=Infinity;
-    this.scene.add(new THREE.HemisphereLight(0xcfe7ff,0x354334,2.0));const sun=new THREE.DirectionalLight(0xffe7c7,2.6);sun.position.set(-90,130,70);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-220;sun.shadow.camera.right=220;sun.shadow.camera.top=220;sun.shadow.camera.bottom=-220;this.scene.add(sun);
+    this.scene.add(new THREE.HemisphereLight(0xd9edff,0x344638,2.35));const sun=new THREE.DirectionalLight(0xffedcf,3.1);sun.position.set(-90,130,70);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-220;sun.shadow.camera.right=220;sun.shadow.camera.top=220;sun.shadow.camera.bottom=-220;this.scene.add(sun);
     this.track=new Track(this.scene);
     // Dedicated garage display pad, separated from the racing line.
     const garagePad=new THREE.Mesh(new THREE.CylinderGeometry(5.8,5.8,.18,64),new THREE.MeshStandardMaterial({color:0x111923,metalness:.72,roughness:.34}));
@@ -326,16 +333,16 @@ class ApexGame{
     if(!this.player){
       if(this.previewVehicle){
         const v=this.previewVehicle;v.group.rotation.y+=dt*.18;
-        const target=new THREE.Vector3(v.x+7.4,4.6,v.z+8.2);
+        const target=new THREE.Vector3(v.x+6.2,3.9,v.z+7.0);
         this.camera.position.lerp(target,1-Math.exp(-3.8*dt));
         this.camera.lookAt(v.x,.55,v.z);
       }
       return;
     }
     const p=this.player,forwardX=Math.sin(p.yaw),forwardZ=Math.cos(p.yaw),speed=Math.hypot(p.vx,p.vz);
-    const target=new THREE.Vector3(p.x-forwardX*(10+speed*.045),4.8+speed*.025,p.z-forwardZ*(10+speed*.045));
-    this.camera.position.lerp(target,1-Math.exp(-4.2*dt));
-    const look=new THREE.Vector3(p.x+forwardX*(4+speed*.025),1.05,p.z+forwardZ*(4+speed*.025));this.camera.lookAt(look);if(this.running)this.audio.update(p);
+    const target=new THREE.Vector3(p.x-forwardX*(8.2+speed*.035),5.7+speed*.018,p.z-forwardZ*(8.2+speed*.035));
+    this.camera.position.lerp(target,1-Math.exp(-4.8*dt));
+    const look=new THREE.Vector3(p.x+forwardX*(2.8+speed*.02),.95,p.z+forwardZ*(2.8+speed*.02));this.camera.lookAt(look);if(this.running)this.audio.update(p);
   }
   frame(now){
     requestAnimationFrame(t=>this.frame(t));const elapsed=Math.min(.1,(now-this.last)/1000);this.last=now;this.acc+=elapsed;
