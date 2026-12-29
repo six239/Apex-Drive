@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'prototype/**'
+      - 'browser-game/**'
       - '.github/workflows/android-apk.yml'
 permissions:
   contents: write
@@ -16,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
+          cache-dependency-path: prototype/package.json
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -27,11 +30,9 @@ jobs:
       - name: Install dependencies
         working-directory: prototype
         run: npm install
-      - name: Prepare web assets
+      - name: Bundle the current browser racing game for Android
         working-directory: prototype
-        run: |
-          mkdir -p www
-          cp index.html www/index.html
+        run: npm run build
       - name: Generate Android project
         working-directory: prototype
         run: npx cap add android
@@ -49,8 +50,8 @@ jobs:
           tag_name: apex-drive-build-${{ github.run_number }}
           name: Apex Drive Android build ${{ github.run_number }}
           body: |
-            Installable Android debug build of Apex Drive.
-            This is a prototype build, not a Play Store release.
+            Installable Android debug build of the current Apex Drive browser racing prototype.
+            This is a prototype build, not a Play Store release. Device testing is required.
           files: Apex-Drive.apk
           make_latest: true
       - name: Upload APK backup artifact
