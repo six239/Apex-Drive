@@ -342,7 +342,7 @@ class ApexGame{
     const p=this.player,forwardX=Math.sin(p.yaw),forwardZ=Math.cos(p.yaw),speed=Math.hypot(p.vx,p.vz);
     const target=new THREE.Vector3(p.x-forwardX*(8.2+speed*.035),5.7+speed*.018,p.z-forwardZ*(8.2+speed*.035));
     this.camera.position.lerp(target,1-Math.exp(-4.8*dt));
-    const look=new THREE.Vector3(p.x+forwardX*(2.8+speed*.02),.95,p.z+forwardZ*(2.8+speed*.02));this.camera.lookAt(look);if(this.running)this.audio.update(p);
+    const look=new THREE.Vector3(p.x+forwardX*(1.25+speed*.012),1.0,p.z+forwardZ*(1.25+speed*.012));this.camera.lookAt(look);if(this.running)this.audio.update(p);
   }
   frame(now){
     requestAnimationFrame(t=>this.frame(t));const elapsed=Math.min(.1,(now-this.last)/1000);this.last=now;this.acc+=elapsed;
