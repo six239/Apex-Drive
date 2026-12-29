@@ -168,3 +168,35 @@ button:focus-visible,select:focus-visible{
   #menu .setup-grid select{padding:7px;font-size:9px}
   #menu .controls-note{font-size:6px;margin-top:7px}
 }
+
+
+/* Race HUD spacing: keep telemetry clear of the header and touch pedals. */
+#hud .race-info{top:76px;left:clamp(14px,3vw,42px);gap:clamp(14px,2.5vw,34px);padding:9px 13px;background:rgba(5,10,17,.58);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(8px)}
+#hud .race-info strong{line-height:1}
+#hud .speed-panel{right:clamp(14px,3vw,42px);bottom:clamp(112px,17vh,170px);padding:8px 12px;background:rgba(5,10,17,.42);border-radius:4px}
+#hud .race-message{top:42%;text-shadow:0 3px 18px #000}
+#touchControls{bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+#touchControls button{box-shadow:0 5px 18px #0008}
+@media(max-width:850px){
+  #hud .race-info{top:60px;left:12px;gap:12px;padding:7px 9px}
+  #hud .race-info small{font-size:7px;letter-spacing:1px}
+  #hud .race-info strong{font-size:clamp(21px,5vw,30px)}
+  #hud .speed-panel{right:12px;bottom:94px;padding:6px 8px}
+  #hud .speed-line strong{font-size:clamp(58px,13vw,82px)}
+  #hud .gear-line{margin-top:4px}
+  #hud .rpm-wrap{width:90px}
+  #hud .mini-help,.bottom-left{display:none}
+  #touchControls{bottom:12px}
+  .touch-steer button,.touch-pedals button{width:48px;height:48px}
+  .touch-pedals button{width:60px}
+}
+@media(max-width:520px){
+  #hud .race-info{top:56px;gap:8px}
+  #hud .race-info strong{font-size:21px}
+  #hud .speed-panel{bottom:82px}
+  #hud .speed-line strong{font-size:58px}
+  #touchControls{padding-left:10px;padding-right:10px}
+  .touch-steer,.touch-pedals{gap:6px}
+  .touch-steer button{width:44px;height:44px}
+  .touch-pedals button{width:54px;height:44px;font-size:8px}
+}
